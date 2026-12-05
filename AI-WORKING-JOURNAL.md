@@ -96,3 +96,37 @@ Angular 17 supports the frontend requirements of this assessment. Using the exis
 
 A lightweight three-tier architecture provides separation of concerns, maintainability and testability without introducing unnecessary distributed system complexity. This approach is appropriate for the assessment scope and time constraints.
 
+## Phase 3 – Backend Development
+
+### What I Developed
+
+- Claim lifecycle management APIs using ASP.NET Core Web API.
+- Repository and Unit of Work patterns for data access.
+- Business rules for claim status transitions.
+- Optimistic concurrency using SQL Server RowVersion.
+- Audit history for claim status changes.
+- Transactional outbox for customer notifications.
+- Centralized exception handling using IExceptionHandler.
+
+
+### What I Asked Claude
+
+- Separate APIs for adjuster and customer claim tracking.
+- How can claim status changes, audit history and notification records be persisted within a single transaction?
+- How can dependency injection registrations be organized separately for each layer?
+- What scenarios should be considered when testing claim lifecycle APIs and notification failures?
+
+### Technical Decisions and AI Feedback
+
+- Accepted RowVersion-based optimistic concurrency to prevent silent overwrites.
+- Preferred Repository and Unit of Work over direct DbContext access from the business service.
+- Accepted the transactional outbox approach to maintain data consistency and support asynchronous notification processing.
+- Preferred separate dependency injection registration classes to improve maintainability.
+
+### Validation
+
+Manually tested API responses using Swagger, including valid and invalid status transitions, mandatory rejection reasons, concurrency conflicts, audit history, notification outbox creation and missing customer contact scenarios.
+
+### Pending Work
+
+Messaging vendor integration, notification retries, automated testing and remaining integration verification.
