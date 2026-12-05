@@ -1,4 +1,7 @@
 
+using Chubb.ClaimTracker.DataAccess.Context;
+using Microsoft.EntityFrameworkCore;
+
 namespace Chubb.ClaimTracker.API
 {
     public class Program
@@ -13,6 +16,9 @@ namespace Chubb.ClaimTracker.API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddDbContext<ClaimDbContext>(options =>
+            options.UseSqlServer(
+              builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 
