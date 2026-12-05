@@ -16,10 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Chubb.ClaimTracker.Business\Chubb.ClaimTracker.Business.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\" />
+    <ProjectReference Include="..\Chubb.ClaimTracker.DataAccess\Chubb.ClaimTracker.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>

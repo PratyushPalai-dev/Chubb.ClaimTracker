@@ -1,5 +1,7 @@
 
-using Chubb.ClaimTracker.DataAccess.Context;
+using Chubb.ClaimTracker.API.GlobalExceptionHandler;
+using Chubb.ClaimTracker.Business.Injection;
+using Chubb.ClaimTracker.DataAccess.injection;
 using Microsoft.EntityFrameworkCore;
 
 namespace Chubb.ClaimTracker.API
@@ -16,10 +18,12 @@ namespace Chubb.ClaimTracker.API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
-            builder.Services.AddDbContext<ClaimDbContext>(options =>
-            options.UseSqlServer(
-              builder.Configuration.GetConnectionString("DefaultConnection")));
-
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")?? throw new InvalidOperationException(
+             "DefaultConnection is not configured.");
+            builder.Services.AddDataAccessServices(connectionString);
+            builder.Services.AddBusinessServices();
+            builder.Services.AddExceptionHandler<GlobalException>();
+            builder.Services.AddProblemDetails();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -28,7 +32,7 @@ namespace Chubb.ClaimTracker.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
+            app.UseExceptionHandler();
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
