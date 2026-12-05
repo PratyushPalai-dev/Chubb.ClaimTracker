@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37614.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chubb.ClaimTracker.API", "Chubb.ClaimTracker.API\Chubb.ClaimTracker.API.csproj", "{9FAFC0F1-2CA9-46CB-ADFB-A8C4A62B40CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chubb.ClaimTracker.Business", "Chubb.ClaimTracker.Business\Chubb.ClaimTracker.Business.csproj", "{F42092D4-C41D-4FAE-9D26-D04D8D9DA382}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chubb.ClaimTracker.DataAccess", "Chubb.ClaimTracker.DataAccess\Chubb.ClaimTracker.DataAccess.csproj", "{02F066B3-37C2-4306-A14C-286223A0033E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chubb.ClaimTracker.Tests", "Chubb.ClaimTracker.Tests\Chubb.ClaimTracker.Tests.csproj", "{063FE592-7EDB-41FC-8229-28BDA7DD16BD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9FAFC0F1-2CA9-46CB-ADFB-A8C4A62B40CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FAFC0F1-2CA9-46CB-ADFB-A8C4A62B40CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FAFC0F1-2CA9-46CB-ADFB-A8C4A62B40CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FAFC0F1-2CA9-46CB-ADFB-A8C4A62B40CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F42092D4-C41D-4FAE-9D26-D04D8D9DA382}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F42092D4-C41D-4FAE-9D26-D04D8D9DA382}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F42092D4-C41D-4FAE-9D26-D04D8D9DA382}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F42092D4-C41D-4FAE-9D26-D04D8D9DA382}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02F066B3-37C2-4306-A14C-286223A0033E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02F066B3-37C2-4306-A14C-286223A0033E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02F066B3-37C2-4306-A14C-286223A0033E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02F066B3-37C2-4306-A14C-286223A0033E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{063FE592-7EDB-41FC-8229-28BDA7DD16BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{063FE592-7EDB-41FC-8229-28BDA7DD16BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{063FE592-7EDB-41FC-8229-28BDA7DD16BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{063FE592-7EDB-41FC-8229-28BDA7DD16BD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CE2F6B49-BF0E-4BB4-A291-10695E004223}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,6 @@
+@Chubb.ClaimTracker.API_HostAddress = http://localhost:5030
+
+GET {{Chubb.ClaimTracker.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
