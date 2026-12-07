@@ -1,4 +1,5 @@
 
+using Chubb.ClaimTracker.API.BackgroundServices;
 using Chubb.ClaimTracker.API.GlobalExceptionHandler;
 using Chubb.ClaimTracker.Business.Injection;
 using Chubb.ClaimTracker.DataAccess.injection;
@@ -21,9 +22,19 @@ namespace Chubb.ClaimTracker.API
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")?? throw new InvalidOperationException(
              "DefaultConnection is not configured.");
             builder.Services.AddDataAccessServices(connectionString);
-            builder.Services.AddBusinessServices();
+            builder.Services.AddBusinessServices(builder.Configuration);
             builder.Services.AddExceptionHandler<GlobalException>();
             builder.Services.AddProblemDetails();
+            builder.Services.AddHostedService<NotificationBackgroundService>();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AngularClient", policy =>
+                {
+                    policy.WithOrigins("http://localhost:4200")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -34,7 +45,8 @@ namespace Chubb.ClaimTracker.API
             }
             app.UseExceptionHandler();
             app.UseHttpsRedirection();
-
+            app.UseRouting();
+            app.UseCors("AngularClient");
             app.UseAuthorization();
 
 

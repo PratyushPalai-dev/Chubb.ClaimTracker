@@ -29,6 +29,8 @@ namespace Chubb.ClaimTracker.DataAccess.injection
 
             // Unit of Work Registration
             services.AddScoped<IUnitOfWork, UnitOfWork.UnitOfWork>();
+            services.AddScoped<IVendorMessageReceiptRepository,
+                   VendorMessageReceiptRepository>();
 
             return services;
         }

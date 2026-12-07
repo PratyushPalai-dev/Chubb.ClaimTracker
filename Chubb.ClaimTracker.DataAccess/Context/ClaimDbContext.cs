@@ -22,6 +22,8 @@ namespace Chubb.ClaimTracker.DataAccess.Context
         public DbSet<ClaimStatusHistory> ClaimStatusHistories { get; set; }
 
         public DbSet<Notification> Notifications { get; set; }
+        public DbSet<VendorMessageReceipt> VendorMessageReceipts
+        { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

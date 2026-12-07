@@ -12,5 +12,6 @@ namespace Chubb.ClaimTracker.DataAccess.UnitOfWork
 
         Task<int> SaveChangesAsync(
             CancellationToken cancellationToken = default);
+        IVendorMessageReceiptRepository VendorMessageReceipts { get; }
     }
 }

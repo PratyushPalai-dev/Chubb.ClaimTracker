@@ -12,17 +12,20 @@ namespace Chubb.ClaimTracker.DataAccess.UnitOfWork
         public IClaimStatusHistoryRepository ClaimStatusHistory { get; }
 
         public INotificationRepository Notifications { get; }
+        public IVendorMessageReceiptRepository VendorMessageReceipts { get; }
 
         public UnitOfWork(
             ClaimDbContext context,
             IClaimRepository claimRepository,
             IClaimStatusHistoryRepository claimStatusHistoryRepository,
-            INotificationRepository notificationRepository)
+            INotificationRepository notificationRepository,
+            IVendorMessageReceiptRepository vendorMessageReceiptsRepository)
         {
             _context = context;
             Claims = claimRepository;
             ClaimStatusHistory = claimStatusHistoryRepository;
             Notifications = notificationRepository;
+            VendorMessageReceipts = vendorMessageReceiptsRepository;
         }
 
         public async Task<int> SaveChangesAsync(
