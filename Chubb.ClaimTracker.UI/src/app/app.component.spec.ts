@@ -1,29 +1,54 @@
-import { TestBed } from '@angular/core/testing';
+
+/// <reference types="jasmine" />
+
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
+
+  let fixture: ComponentFixture<AppComponent>;
+  let component: AppComponent;
+
   beforeEach(async () => {
+
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [
+        provideRouter([]),
+        provideNoopAnimations()
+      ]
     }).compileComponents();
-  });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'chubb-claimtracker-ui' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('chubb-claimtracker-ui');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    fixture = TestBed.createComponent(AppComponent);
+    component = fixture.componentInstance;
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, chubb-claimtracker-ui');
+
   });
+
+  it('should create the application', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should display the Chubb brand', () => {
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(
+      compiled.querySelector('.brand-name')?.textContent
+    ).toContain('CHUBB');
+
+  });
+
+  it('should display the adjuster and customer navigation links', () => {
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const navigation = compiled.querySelector('nav');
+
+    expect(navigation?.textContent).toContain('Adjuster Portal');
+    expect(navigation?.textContent).toContain('Customer Portal');
+
+  });
+
 });

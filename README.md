@@ -774,3 +774,15 @@ The application demonstrates a working full-stack claim tracking solution with s
 
 The implementation prioritizes correctness, maintainability and failure handling while documenting remaining production-readiness improvements.
 
+## Automated Testing
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Backend (xUnit) | 67 | 0 |
+| Frontend (Jasmine/Karma) | 27 | 0 |
+| **Total** | **94** | **0** |
+
+All 94 automated tests passed successfully.
+
+Both the backend solution build and Angular production build completed successfully during local verification.
+
