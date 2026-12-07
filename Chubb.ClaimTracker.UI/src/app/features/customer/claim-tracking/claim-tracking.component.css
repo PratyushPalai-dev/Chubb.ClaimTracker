@@ -1,0 +1,609 @@
+/* Customer Page */
+
+.customer-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Banner */
+
+.customer-banner {
+  background: linear-gradient(
+    120deg,
+    #10243e,
+    #174e91
+  );
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 36px;
+}
+
+.banner-icon {
+  width: 42px;
+  height: 42px;
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.customer-banner h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.customer-banner p {
+  margin: 0;
+  color: #dbeafe;
+  line-height: 1.6;
+}
+
+/* Customer Card */
+
+.customer-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.customer-card-header {
+  padding: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.customer-card-header h2 {
+  margin: 0 0 8px;
+  color: #10243e;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.customer-card-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.customer-card mat-card-content {
+  padding: 24px;
+}
+
+/* Search */
+
+.customer-search {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.customer-search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-button {
+  height: 56px;
+  padding: 0 24px;
+  background: #174e91 !important;
+  color: #ffffff !important;
+  border-radius: 8px;
+}
+
+.track-button:disabled {
+  opacity: 0.6;
+}
+
+/* Claim Reference */
+
+.claim-reference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.customer-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.claim-reference .customer-label {
+  color: #64748b;
+}
+
+.claim-reference h2 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #10243e;
+}
+
+.claim-reference mat-icon {
+  color: #174e91;
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+/* Current Status */
+
+.customer-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.customer-status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.customer-status-icon mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.customer-status-content h2 {
+  margin: 8px 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.customer-status-content p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Status Colours */
+
+.customer-lodged {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.customer-assessment {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.customer-awaiting {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.customer-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.customer-repair {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+.customer-settled {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.customer-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Next Action */
+
+.next-action {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  color: #1e40af;
+}
+
+.next-action mat-icon {
+  flex-shrink: 0;
+}
+
+.next-action h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.next-action p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Claim Dates */
+
+.customer-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.customer-date-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.customer-date-item mat-icon {
+  color: #174e91;
+  flex-shrink: 0;
+}
+
+.customer-date-item .customer-label {
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.customer-date-item strong {
+  color: #334155;
+  font-size: 14px;
+}
+
+/* Freshness */
+
+.customer-freshness {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.last-checked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.customer-refresh {
+  color: #174e91;
+  border-radius: 8px;
+}
+
+/* Loading */
+
+.customer-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px;
+  color: #475569;
+}
+
+.customer-loading h3 {
+  margin: 20px 0 8px;
+}
+
+.customer-loading p {
+  margin: 0;
+}
+
+/* Error */
+
+.customer-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 10px;
+}
+
+.customer-error mat-icon {
+  flex-shrink: 0;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+  .customer-banner {
+    padding: 24px;
+  }
+
+  .customer-banner h1 {
+    font-size: 26px;
+  }
+
+  .customer-card mat-card-content {
+    padding: 16px;
+  }
+
+  .customer-search {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .customer-search-field,
+  .track-button {
+    width: 100%;
+  }
+
+  .customer-status {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .customer-date-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-refresh {
+    width: 100%;
+  }
+
+}
+/* Claim Progress Tracker */
+
+.claim-progress {
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.claim-progress h2 {
+  margin: 0 0 8px;
+  color: #10243e;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.progress-description {
+  margin: 0 0 24px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.progress-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.progress-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 28px;
+}
+
+.progress-step:last-child {
+  padding-bottom: 0;
+}
+
+/* Connecting Line */
+
+.progress-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+/* Progress Icon */
+
+.progress-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.progress-content {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.progress-content h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.progress-content p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.progress-state-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Completed */
+
+.progress-completed .progress-marker {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.progress-completed .progress-state-label {
+  color: #166534;
+}
+
+/* Current */
+
+.progress-current .progress-marker {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.progress-current .progress-content {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.progress-current .progress-state-label {
+  color: #1d4ed8;
+}
+
+/* Upcoming and Optional */
+
+.progress-upcoming,
+.progress-optional {
+  color: #64748b;
+}
+
+/* Rejected */
+
+.rejected-progress {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #fef2f2;
+  border-radius: 8px;
+  color: #b91c1c;
+}
+
+.rejected-progress p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+/* Awaiting Documents */
+
+.documents-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  margin-top: 20px;
+  background: #fffbeb;
+  border-radius: 8px;
+  color: #92400e;
+}
+
+.documents-notice mat-icon,
+.rejected-progress mat-icon {
+  flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  .claim-progress {
+    padding: 16px;
+  }
+
+  .progress-step {
+    gap: 10px;
+  }
+
+}
+/* Automatic Refresh */
+
+.customer-auto-refresh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #166534;
+}
+
+.customer-auto-refresh mat-icon {
+  flex-shrink: 0;
+}
+
+.customer-auto-refresh strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.customer-auto-refresh p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Stale Data Warning */
+
+.customer-refresh-warning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  color: #92400e;
+  font-size: 14px;
+}
+
+.customer-refresh-warning mat-icon {
+  flex-shrink: 0;
+}
+
+/* Background Refresh Indicator */
+
+.background-refresh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #475569;
+  font-size: 13px;
+}

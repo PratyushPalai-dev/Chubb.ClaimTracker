@@ -1,0 +1,81 @@
+<div class="app-shell">
+
+  <header class="app-header">
+
+    <mat-toolbar class="brand-toolbar">
+
+      <a class="brand" routerLink="/adjuster">
+
+        <div class="brand-icon">
+          <mat-icon>verified_user</mat-icon>
+        </div>
+
+        <div class="brand-details">
+          <span class="brand-name">CHUBB</span>
+
+          <span class="brand-subtitle">
+            Digital Claims Platform
+          </span>
+        </div>
+
+      </a>
+
+      <span class="spacer"></span>
+
+      <div class="platform-info">
+        <mat-icon>assignment</mat-icon>
+        <span>Claim Tracker</span>
+      </div>
+
+    </mat-toolbar>
+
+    <nav class="navigation"
+         aria-label="Main navigation">
+
+      <div class="navigation-content">
+
+        <a mat-button
+           routerLink="/adjuster"
+           routerLinkActive="active-link"
+           ariaCurrentWhenActive="page">
+
+          <mat-icon>dashboard</mat-icon>
+          Adjuster Portal
+
+        </a>
+
+        <a mat-button
+           routerLink="/customer"
+           routerLinkActive="active-link"
+           ariaCurrentWhenActive="page">
+
+          <mat-icon>manage_search</mat-icon>
+          Customer Portal
+
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <main class="main-content" id="main-content">
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+  <footer class="app-footer">
+
+    <span>
+      &copy; {{ currentYear }} Chubb Claim Tracker
+    </span>
+
+    <span class="footer-divider">|</span>
+
+    <span>Digital Claims Platform</span>
+
+  </footer>
+
+</div>

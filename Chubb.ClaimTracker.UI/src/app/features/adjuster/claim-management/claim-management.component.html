@@ -1,0 +1,783 @@
+<section class="claim-management">
+
+  <div class="page-heading">
+    <h1>Claim Management</h1>
+    <p>Search, review and manage customer insurance claims.</p>
+  </div>
+
+  <mat-card class="search-card">
+
+    <mat-card-header>
+      <mat-card-title>Search Claim</mat-card-title>
+      <mat-card-subtitle>
+        Enter a claim ID to retrieve claim details.
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+
+   <div class="search-form">
+
+  <mat-form-field appearance="outline"
+                  class="search-field">
+
+    <mat-label>Claim ID</mat-label>
+
+    <input matInput
+           placeholder="e.g. CLM-1001"
+           [formControl]="claimIdControl"
+           [readonly]="isLoading || isUpdating"
+           (keydown.enter)="searchClaim()"
+           maxlength="20">
+
+    <mat-icon matSuffix>assignment</mat-icon>
+
+    <mat-error *ngIf="claimIdControl.hasError('required')">
+      Claim ID is required.
+    </mat-error>
+
+    <mat-error *ngIf="claimIdControl.hasError('maxlength')">
+      Claim ID cannot exceed 20 characters.
+    </mat-error>
+
+  </mat-form-field>
+
+  <button mat-flat-button
+          color="primary"
+          type="button"
+          class="search-button"
+          (click)="searchClaim()"
+          [disabled]="isLoading || isUpdating || isHistoryLoading">
+
+    <mat-icon>search</mat-icon>
+    Search Claim
+
+  </button>
+
+</div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+  <!-- Loading State -->
+
+  <div *ngIf="isLoading"
+       class="loading-container"
+       role="status">
+
+    <mat-spinner diameter="36"></mat-spinner>
+
+    <p>Retrieving claim details...</p>
+
+  </div>
+
+  <!-- Error State -->
+
+  <div *ngIf="errorMessage"
+       class="error-container"
+       role="alert">
+
+    <mat-icon>error_outline</mat-icon>
+
+    <span>{{ errorMessage }}</span>
+
+  </div>
+
+  <!-- Temporary Claim Details -->
+
+ <!-- Claim Details Card -->
+
+<mat-card *ngIf="claim as claimDetails"
+          class="claim-card">
+
+  <div class="claim-card-header">
+
+    <div class="claim-heading">
+
+      <div class="claim-icon">
+        <mat-icon>assignment</mat-icon>
+      </div>
+
+      <div>
+        <h2>Claim Details</h2>
+        <p>Insurance claim information</p>
+      </div>
+
+    </div>
+
+    <span class="status-badge"
+          [ngClass]="getStatusClass(claimDetails.status)">
+
+      {{ claimStatusLabels[claimDetails.status] }}
+
+    </span>
+
+  </div>
+
+  <mat-card-content>
+
+    <div class="claim-details-grid">
+
+      <div class="detail-item">
+        <span class="detail-label">Claim ID</span>
+        <span class="detail-value">
+          {{ claimDetails.claimId }}
+        </span>
+      </div>
+
+      <div class="detail-item">
+        <span class="detail-label">Customer Name</span>
+        <span class="detail-value">
+          {{ claimDetails.customerName }}
+        </span>
+      </div>
+
+      <div class="detail-item">
+        <span class="detail-label">
+          <mat-icon>calendar_today</mat-icon>
+          Created On
+        </span>
+
+        <span class="detail-value">
+          {{ claimDetails.createdAt | date:'dd MMM yyyy, hh:mm a' }}
+        </span>
+      </div>
+
+      <div class="detail-item">
+        <span class="detail-label">
+          <mat-icon>schedule</mat-icon>
+          Last Updated
+        </span>
+
+        <span class="detail-value">
+          {{ claimDetails.updatedAt | date:'dd MMM yyyy, hh:mm a' }}
+        </span>
+      </div>
+
+    </div>
+
+    <div class="next-status-section">
+
+      <span class="detail-label">
+        Available Next Status
+      </span>
+
+      <div class="next-status-list">
+
+        <span *ngFor="let status of claimDetails.allowedNextStatuses"
+              class="status-badge"
+              [ngClass]="getStatusClass(status)">
+
+          {{ claimStatusLabels[status] }}
+
+        </span>
+
+        <span *ngIf="claimDetails.allowedNextStatuses.length === 0"
+              class="terminal-status">
+
+          <mat-icon>info_outline</mat-icon>
+          This claim has reached its final status.
+
+        </span>
+
+      </div>
+
+    </div>
+
+  </mat-card-content>
+
+</mat-card>
+<!-- Update Claim Status Card -->
+
+<mat-card
+  *ngIf="claim as claimDetails"
+  class="update-card">
+
+  <div class="claim-card-header">
+
+    <div class="claim-heading">
+
+      <div class="claim-icon">
+        <mat-icon>edit_note</mat-icon>
+      </div>
+
+      <div>
+        <h2>Update Claim Status</h2>
+        <p>Manage the next stage of this claim.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <mat-card-content>
+
+    <!-- Success Message -->
+
+    <div *ngIf="successMessage"
+         class="success-container"
+         role="status">
+
+      <mat-icon>check_circle_outline</mat-icon>
+
+      <span>{{ successMessage }}</span>
+
+    </div>
+
+    <!-- Error Message -->
+
+    <!-- General Update Error -->
+
+<div *ngIf="updateErrorMessage && !hasConflict"
+     class="error-container"
+     role="alert">
+
+  <mat-icon>error_outline</mat-icon>
+
+  <span>{{ updateErrorMessage }}</span>
+
+</div>
+
+<!-- Concurrency Conflict -->
+
+<div *ngIf="hasConflict"
+     class="conflict-container"
+     role="alert">
+
+  <div class="conflict-content">
+
+    <mat-icon>warning_amber</mat-icon>
+
+    <div>
+
+      <h3>Claim update conflict</h3>
+
+      <p>
+        Another adjuster has modified this claim.
+        Refresh the claim to retrieve the latest
+        status before making further changes.
+      </p>
+
+    </div>
+
+  </div>
+
+  <button mat-flat-button
+          type="button"
+          class="refresh-claim-button"
+          (click)="refreshClaim()"
+          [disabled]="isLoading || isUpdating || isHistoryLoading">
+
+    <mat-icon>refresh</mat-icon>
+
+    Refresh Claim
+
+  </button>
+
+</div>
+
+    <!-- Terminal Status -->
+
+    <div
+      *ngIf="claimDetails.allowedNextStatuses.length === 0"
+      class="terminal-message">
+
+      <mat-icon>info_outline</mat-icon>
+
+      <span>
+        This claim has reached its final status.
+        Further updates are not permitted.
+      </span>
+
+    </div>
+
+    <!-- Update Form -->
+
+    <form
+      *ngIf="claimDetails.allowedNextStatuses.length > 0"
+      [formGroup]="updateStatusForm"
+      (ngSubmit)="updateClaimStatus()"
+      class="update-form">
+
+      <!-- Current Status -->
+
+      <div class="current-status-row">
+
+        <span class="detail-label">
+          Current Status
+        </span>
+
+        <span
+          class="status-badge"
+          [ngClass]="getStatusClass(claimDetails.status)">
+
+          {{ claimStatusLabels[claimDetails.status] }}
+
+        </span>
+
+      </div>
+
+      <!-- Adjuster ID -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Adjuster ID</mat-label>
+
+        <input matInput
+               formControlName="adjusterId"
+               maxlength="100"
+               placeholder="e.g. ADJ-001">
+
+        <mat-icon matSuffix>badge</mat-icon>
+
+        <mat-error>
+          Enter a valid Adjuster ID.
+        </mat-error>
+
+      </mat-form-field>
+
+      <!-- New Status -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>New Status</mat-label>
+
+        <mat-select
+          formControlName="newStatus"
+          (selectionChange)="onStatusChange($event.value)">
+
+          <mat-option
+            *ngFor="let status of claimDetails.allowedNextStatuses"
+            [value]="status">
+
+            {{ claimStatusLabels[status] }}
+
+          </mat-option>
+
+        </mat-select>
+
+        <mat-error>
+          Please select a new status.
+        </mat-error>
+
+      </mat-form-field>
+
+      <!-- Reason -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Reason / Remarks</mat-label>
+
+        <textarea
+          matInput
+          formControlName="reason"
+          rows="4"
+          maxlength="1000"
+          [required]="
+            updateStatusForm.controls.newStatus.value
+            === claimStatus.Rejected
+          "
+          placeholder="Enter reason or additional remarks">
+        </textarea>
+
+        <mat-hint>
+          {{
+            updateStatusForm.controls.newStatus.value
+              === claimStatus.Rejected
+              ? 'Reason is mandatory for rejection.'
+              : 'Additional remarks are optional.'
+          }}
+        </mat-hint>
+
+        <mat-hint align="end">
+          {{ updateStatusForm.controls.reason.value.length }}/1000
+        </mat-hint>
+
+        <mat-error
+          *ngIf="
+            updateStatusForm.controls.reason.hasError('required')
+            || updateStatusForm.controls.reason.hasError('pattern')
+          ">
+
+          A valid reason is required for rejection.
+
+        </mat-error>
+
+        <mat-error
+          *ngIf="
+            updateStatusForm.controls.reason.hasError('maxlength')
+          ">
+
+          Reason cannot exceed 1000 characters.
+
+        </mat-error>
+
+      </mat-form-field>
+
+      <!-- Action Buttons -->
+
+      <div class="form-actions">
+
+        <button mat-stroked-button
+                type="button"
+                class="reset-button"
+                (click)="resetUpdateForm()"
+                [disabled]="isUpdating || hasConflict">
+
+          <mat-icon>restart_alt</mat-icon>
+          Reset
+
+        </button>
+
+        <button mat-flat-button
+                color="primary"
+                type="submit"
+                class="update-button"
+                [disabled]="isUpdating || isLoading || isHistoryLoading || hasConflict">
+
+          <mat-spinner
+            *ngIf="isUpdating"
+            diameter="18">
+          </mat-spinner>
+
+          <mat-icon *ngIf="!isUpdating">
+            save
+          </mat-icon>
+
+          {{ isUpdating ? 'Updating...' : 'Update Status' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </mat-card-content>
+
+</mat-card>
+<!-- History Loading -->
+
+<div *ngIf="claim && isHistoryLoading"
+     class="loading-container"
+     role="status">
+
+  <mat-spinner diameter="32"></mat-spinner>
+
+  <p>Retrieving claim history and notifications...</p>
+
+</div>
+
+<!-- History Error -->
+
+<div *ngIf="claim && historyErrorMessage"
+     class="error-container"
+     role="alert">
+
+  <mat-icon>error_outline</mat-icon>
+
+  <span>{{ historyErrorMessage }}</span>
+
+  <button mat-stroked-button
+          type="button"
+          (click)="refreshHistory()"
+          [disabled]="isHistoryLoading || isUpdating || isLoading">
+
+    Retry
+
+  </button>
+
+</div>
+<!-- Claim Audit History -->
+
+<mat-card
+  *ngIf="claim && !isHistoryLoading && !historyErrorMessage"
+  class="history-card">
+
+  <div class="claim-card-header">
+
+    <div class="claim-heading">
+
+      <div class="claim-icon">
+        <mat-icon>history</mat-icon>
+      </div>
+
+      <div>
+        <h2>Claim Audit History</h2>
+        <p>Track all claim status changes.</p>
+      </div>
+
+    </div>
+
+    <span class="record-count">
+      {{ claimHistory.length }} records
+    </span>
+
+  </div>
+
+  <mat-card-content>
+
+    <!-- Empty State -->
+
+    <div *ngIf="claimHistory.length === 0"
+         class="empty-state">
+
+      <mat-icon>history</mat-icon>
+
+      <h3>No status changes yet</h3>
+
+      <p>Claim status changes will appear here.</p>
+
+    </div>
+
+    <!-- History Timeline -->
+
+    <div class="history-timeline"
+         *ngIf="claimHistory.length > 0">
+
+      <div class="timeline-item"
+           *ngFor="let history of claimHistory">
+
+        <div class="timeline-marker">
+          <mat-icon>history</mat-icon>
+        </div>
+
+        <div class="timeline-content">
+
+          <div class="status-transition">
+
+            <span class="status-badge"
+                  [ngClass]="getStatusClass(history.fromStatus)">
+
+              {{ claimStatusLabels[history.fromStatus] }}
+
+            </span>
+
+            <mat-icon>arrow_forward</mat-icon>
+
+            <span class="status-badge"
+                  [ngClass]="getStatusClass(history.toStatus)">
+
+              {{ claimStatusLabels[history.toStatus] }}
+
+            </span>
+
+          </div>
+
+          <div class="history-meta">
+
+            <span>
+              <mat-icon>person_outline</mat-icon>
+              Changed by: {{ history.changedBy }}
+            </span>
+
+            <span>
+              <mat-icon>schedule</mat-icon>
+              {{ history.changedAt | date:'dd MMM yyyy, hh:mm a' }}
+            </span>
+
+          </div>
+
+          <div *ngIf="history.reason"
+               class="history-reason">
+
+            <strong>Remarks:</strong>
+
+            <p>{{ history.reason }}</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </mat-card-content>
+
+</mat-card>
+<!-- Notification History -->
+
+<mat-card
+  *ngIf="claim && !isHistoryLoading && !historyErrorMessage"
+  class="history-card">
+
+  <div class="claim-card-header">
+
+    <div class="claim-heading">
+
+      <div class="claim-icon">
+        <mat-icon>notifications_none</mat-icon>
+      </div>
+
+      <div>
+        <h2>Notification History</h2>
+        <p>Monitor customer notification processing.</p>
+      </div>
+
+    </div>
+
+    <button mat-stroked-button
+            type="button"
+            class="refresh-button"
+            (click)="refreshHistory()"
+            [disabled]="isHistoryLoading || isUpdating || isLoading">
+
+      <mat-icon>refresh</mat-icon>
+      Refresh
+
+    </button>
+
+  </div>
+
+  <mat-card-content>
+
+    <!-- Notification Summary -->
+
+    <div class="notification-summary">
+
+      <div class="summary-item notification-sent">
+
+        <strong>
+          {{ getNotificationCount(notificationStatus.Sent) }}
+        </strong>
+
+        <span>Sent</span>
+
+      </div>
+
+      <div class="summary-item notification-pending">
+
+        <strong>
+          {{ getNotificationCount(notificationStatus.Pending) }}
+        </strong>
+
+        <span>Pending</span>
+
+      </div>
+
+      <div class="summary-item notification-failed">
+
+        <strong>
+          {{ getNotificationCount(notificationStatus.Failed) }}
+        </strong>
+
+        <span>Failed</span>
+
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div *ngIf="notifications.length === 0"
+         class="empty-state">
+
+      <mat-icon>notifications_off</mat-icon>
+
+      <h3>No notifications yet</h3>
+
+      <p>Customer notification records will appear here.</p>
+
+    </div>
+
+    <!-- Notification Records -->
+
+    <div class="notification-list">
+
+      <div class="notification-item"
+           *ngFor="let notification of notifications">
+
+        <div class="notification-icon">
+
+          <mat-icon>
+            {{ getNotificationIcon(notification.channel) }}
+          </mat-icon>
+
+        </div>
+
+        <div class="notification-content">
+
+          <div class="notification-heading">
+
+            <strong>
+              {{ notification.channel || 'No valid contact' }}
+            </strong>
+
+            <span
+              class="status-badge"
+              [ngClass]="getNotificationStatusClass(notification.status)">
+
+              {{ notificationStatusLabels[notification.status] }}
+
+            </span>
+
+          </div>
+
+          <p class="template-name">
+            {{ notification.templateName }}
+          </p>
+
+          <div class="notification-meta">
+
+            <span>
+              Created:
+              {{ notification.createdAt | date:'dd MMM yyyy, hh:mm a' }}
+            </span>
+
+            <span>
+              Retry count: {{ notification.retryCount }}
+            </span>
+
+            <span *ngIf="notification.sentAt">
+              Accepted:
+              {{ notification.sentAt | date:'dd MMM yyyy, hh:mm a' }}
+            </span>
+
+            <span *ngIf="notification.nextRetryAt">
+              Next retry:
+              {{ notification.nextRetryAt | date:'dd MMM yyyy, hh:mm a' }}
+            </span>
+
+          </div>
+
+          <!-- Sent Status -->
+
+          <p *ngIf="notification.status === notificationStatus.Sent"
+             class="delivery-message">
+
+            Accepted by the messaging vendor.
+
+          </p>
+
+          <!-- Pending Status -->
+
+          <p *ngIf="notification.status === notificationStatus.Pending"
+             class="pending-message">
+
+            Awaiting processing or automatic retry.
+
+          </p>
+
+          <!-- Failure Information -->
+
+          <div *ngIf="notification.failureReason"
+               class="notification-error"
+               [class.retry-warning]="notification.status === notificationStatus.Pending">
+
+            <mat-icon>info_outline</mat-icon>
+
+            <span>{{ notification.failureReason }}</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </mat-card-content>
+
+</mat-card>
+</section>

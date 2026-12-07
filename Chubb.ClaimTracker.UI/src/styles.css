@@ -1,0 +1,99 @@
+/* Global CSS Variables */
+
+:root {
+  --primary-color: #10243e;
+  --accent-color: #174e91;
+  --background-color: #f4f7fb;
+  --surface-color: #ffffff;
+
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+
+  --success-color: #15803d;
+  --warning-color: #b45309;
+  --error-color: #dc2626;
+
+  --border-radius: 12px;
+  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* Global Reset */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Form Elements */
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Keyboard Accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* Reusable Utility Classes */
+
+.text-success {
+  color: var(--success-color);
+}
+
+.text-warning {
+  color: var(--warning-color);
+}
+
+.text-danger {
+  color: var(--error-color);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Text Selection */
+
+::selection {
+  background-color: #dbeafe;
+  color: var(--primary-color);
+}

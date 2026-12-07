@@ -1,0 +1,379 @@
+<section class="customer-page">
+
+    <!-- Page Banner -->
+
+    <div class="customer-banner">
+
+        <mat-icon class="banner-icon">
+            verified_user
+        </mat-icon>
+
+        <h1>Track Your Claim</h1>
+
+        <p>
+            Stay informed about your insurance claim,
+            every step of the way.
+        </p>
+
+    </div>
+
+    <!-- Search Claim Card -->
+
+    <mat-card class="customer-card">
+
+        <div class="customer-card-header">
+
+            <h2>Find Your Claim</h2>
+
+            <p>
+                Enter your claim reference number
+                to view its latest status.
+            </p>
+
+        </div>
+
+        <mat-card-content>
+
+            <div class="customer-search">
+
+                <mat-form-field appearance="outline" class="customer-search-field">
+
+                    <mat-label>Claim Reference Number</mat-label>
+
+                    <input matInput [formControl]="claimIdControl" [readonly]="isLoading" (keydown.enter)="trackClaim()"
+                        placeholder="e.g. CLM-1001" maxlength="20">
+
+                    <mat-icon matSuffix>
+                        assignment
+                    </mat-icon>
+
+                    <mat-error *ngIf="claimIdControl.hasError('required')">
+
+                        Claim reference number is required.
+
+                    </mat-error>
+
+                    <mat-error *ngIf="claimIdControl.hasError('maxlength')">
+
+                        Claim ID cannot exceed 20 characters.
+
+                    </mat-error>
+
+                </mat-form-field>
+
+                <button mat-flat-button type="button" class="track-button" (click)="trackClaim()"
+                    [disabled]="isLoading">
+
+                    <mat-icon>search</mat-icon>
+
+                    Track Claim
+
+                </button>
+
+            </div>
+
+        </mat-card-content>
+
+    </mat-card>
+
+    <!-- Loading State -->
+
+    <div *ngIf="isLoading" class="customer-loading" role="status">
+
+        <mat-spinner diameter="40"></mat-spinner>
+
+        <h3>Retrieving your claim...</h3>
+
+        <p>Please wait while we check your latest status.</p>
+
+    </div>
+
+    <!-- Error State -->
+
+    <div *ngIf="errorMessage" class="customer-error" role="alert">
+
+        <mat-icon>error_outline</mat-icon>
+
+        <span>{{ errorMessage }}</span>
+
+    </div>
+
+    <!-- Customer Claim Details -->
+
+    <mat-card *ngIf="claim as claimDetails" class="customer-card">
+
+        <mat-card-content>
+
+            <div class="claim-reference">
+
+                <div>
+
+                    <span class="customer-label">
+                        Claim Reference
+                    </span>
+
+                    <h2>{{ claimDetails.claimId }}</h2>
+
+                </div>
+
+                <mat-icon>verified_user</mat-icon>
+
+            </div>
+
+            <!-- Current Status -->
+
+            <div class="customer-status" [ngClass]="getCustomerStatusClass(claimDetails.status)" aria-live="polite">
+
+                <div class="customer-status-icon">
+
+                    <mat-icon>
+                        {{ getCustomerStatusIcon(claimDetails.status) }}
+                    </mat-icon>
+
+                </div>
+
+                <div class="customer-status-content">
+
+                    <span class="customer-label">
+                        Your Current Status
+                    </span>
+
+                    <h2>{{ claimDetails.statusTitle }}</h2>
+
+                    <p>{{ claimDetails.statusDescription }}</p>
+
+                </div>
+
+            </div>
+            <!-- Claim Progress Tracker -->
+
+            <div class="claim-progress">
+
+                <h2>Claim Progress</h2>
+
+                <p class="progress-description">
+                    Follow your claim through the settlement process.
+                </p>
+
+                <!-- Rejected Claim -->
+
+                <div *ngIf="claimDetails.status === claimStatus.Rejected" class="rejected-progress">
+
+                    <mat-icon>cancel</mat-icon>
+
+                    <div>
+                        <strong>Claim Rejected</strong>
+                        <p>
+                            Your claim has reached its final status.
+                            Please review the information provided above.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Normal Claim Progress -->
+
+                <ol *ngIf="claimDetails.status !== claimStatus.Rejected" class="progress-list">
+
+                    <li *ngFor="let step of progressSteps" class="progress-step"
+                        [ngClass]="'progress-' + getProgressState(step.status)" [attr.aria-current]="
+          getProgressState(step.status) === 'current'
+            ? 'step'
+            : null
+        ">
+
+                        <div class="progress-marker">
+
+                            <mat-icon aria-hidden="true">
+                                {{ getProgressIcon(step.status) }}
+                            </mat-icon>
+
+                        </div>
+
+                        <div class="progress-content">
+
+                            <h3>{{ step.title }}</h3>
+
+                            <p>{{ step.description }}</p>
+
+                            <span class="progress-state-label" [ngSwitch]="getProgressState(step.status)">
+
+                                <ng-container *ngSwitchCase="'completed'">
+                                    Completed
+                                </ng-container>
+
+                                <ng-container *ngSwitchCase="'current'">
+                                    Current stage
+                                </ng-container>
+
+                                <ng-container *ngSwitchCase="'optional'">
+                                    Optional stage — completion not confirmed
+                                </ng-container>
+
+                                <ng-container *ngSwitchDefault>
+                                    Upcoming stage
+                                </ng-container>
+
+                            </span>
+
+                        </div>
+
+                    </li>
+
+                </ol>
+
+                <!-- Awaiting Documents Information -->
+
+                <div *ngIf="claimDetails.status === claimStatus.AwaitingDocuments" class="documents-notice">
+
+                    <mat-icon>description</mat-icon>
+
+                    <span>
+                        Additional documents are required before
+                        your claim assessment can continue.
+                    </span>
+
+                </div>
+
+            </div>
+            <!-- Next Action -->
+
+            <div class="next-action">
+
+                <mat-icon>info_outline</mat-icon>
+
+                <div>
+
+                    <h3>What happens next?</h3>
+
+                    <p>{{ claimDetails.nextAction }}</p>
+
+                </div>
+
+            </div>
+
+            <!-- Claim Dates -->
+
+            <div class="customer-date-grid">
+
+                <div class="customer-date-item">
+
+                    <mat-icon>calendar_today</mat-icon>
+
+                    <div>
+
+                        <span class="customer-label">
+                            Claim Submitted
+                        </span>
+
+                        <strong>
+                            {{ claimDetails.createdAt | date:'dd MMM yyyy' }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="customer-date-item">
+
+                    <mat-icon>update</mat-icon>
+
+                    <div>
+
+                        <span class="customer-label">
+                            Last Status Update
+                        </span>
+
+                        <strong>
+                            {{ claimDetails.updatedAt | date:'dd MMM yyyy, hh:mm a' }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Data Freshness -->
+
+            <!-- Data Freshness -->
+
+            <div class="customer-refresh-warning" *ngIf="refreshErrorMessage" role="alert">
+
+                <mat-icon>warning_amber</mat-icon>
+
+                <span>{{ refreshErrorMessage }}</span>
+
+            </div>
+
+            <div class="customer-auto-refresh" role="status">
+
+                <ng-container *ngIf="isAutoRefreshActive">
+
+                    <mat-icon class="auto-refresh-icon">
+                        sync
+                    </mat-icon>
+
+                    <div>
+
+                        <strong>Automatic refresh active</strong>
+
+                        <p>Checking for updates every 30 seconds.</p>
+
+                    </div>
+
+                </ng-container>
+
+                <ng-container *ngIf="!isAutoRefreshActive">
+
+                    <mat-icon>check_circle_outline</mat-icon>
+
+                    <div>
+
+                        <strong>Automatic refresh stopped</strong>
+
+                        <p>Your claim has reached its final status.</p>
+
+                    </div>
+
+                </ng-container>
+
+            </div>
+
+            <div class="customer-freshness">
+
+                <div class="last-checked">
+
+                    <mat-icon>schedule</mat-icon>
+
+                    <span>
+                        Last checked:
+                        {{ lastCheckedAt | date:'dd MMM yyyy, hh:mm:ss a' }}
+                    </span>
+
+                </div>
+
+                <button mat-stroked-button type="button" class="customer-refresh" (click)="refreshClaim()"
+                    [disabled]="isLoading || isRefreshing">
+
+                    <mat-icon>refresh</mat-icon>
+
+                    {{ isRefreshing ? 'Refreshing...' : 'Refresh' }}
+
+                </button>
+
+            </div>
+
+            <div *ngIf="isRefreshing" class="background-refresh" role="status">
+
+                <mat-spinner diameter="18"></mat-spinner>
+
+                <span>Checking for the latest claim status...</span>
+
+            </div>
+
+        </mat-card-content>
+
+    </mat-card>
+
+</section>
