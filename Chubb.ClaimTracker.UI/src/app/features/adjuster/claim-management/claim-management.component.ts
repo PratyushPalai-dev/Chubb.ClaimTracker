@@ -398,76 +398,76 @@ export class ClaimManagementComponent {
 
   }
   getNotificationStatusClass(
-  status: NotificationStatus
-): string {
+    status: NotificationStatus
+  ): string {
 
-  switch (status) {
+    switch (status) {
 
-    case NotificationStatus.Pending:
-      return 'notification-pending';
+      case NotificationStatus.Pending:
+        return 'notification-pending';
 
-    case NotificationStatus.Sent:
-      return 'notification-sent';
+      case NotificationStatus.Sent:
+        return 'notification-sent';
 
-    case NotificationStatus.Failed:
-      return 'notification-failed';
+      case NotificationStatus.Failed:
+        return 'notification-failed';
 
-    default:
-      return 'status-default';
+      default:
+        return 'status-default';
+    }
   }
-}
-getNotificationCount(
-  status: NotificationStatus
-): number {
+  getNotificationCount(
+    status: NotificationStatus
+  ): number {
 
-  return this.notifications.filter(
-    notification => notification.status === status
-  ).length;
-}
-refreshHistory(): void {
-
-  if (
-    !this.claim ||
-    this.isHistoryLoading ||
-    this.isLoading ||
-    this.isUpdating
-  ) {
-    return;
+    return this.notifications.filter(
+      notification => notification.status === status
+    ).length;
   }
+  refreshHistory(): void {
 
-  this.loadClaimHistoryAndNotifications(
-    this.claim.claimId
-  );
-}
-getNotificationIcon(channel: string | null): string {
+    if (
+      !this.claim ||
+      this.isHistoryLoading ||
+      this.isLoading ||
+      this.isUpdating
+    ) {
+      return;
+    }
 
-  switch (channel?.toLowerCase()) {
-
-    case 'email':
-      return 'email';
-
-    case 'sms':
-      return 'sms';
-
-    default:
-      return 'warning_amber';
+    this.loadClaimHistoryAndNotifications(
+      this.claim.claimId
+    );
   }
-}
-refreshClaim(): void {
+  getNotificationIcon(channel: string | null): string {
 
-  if (
-    !this.claim ||
-    this.isLoading ||
-    this.isUpdating ||
-    this.isHistoryLoading
-  ) {
-    return;
+    switch (channel?.toLowerCase()) {
+
+      case 'email':
+        return 'email';
+
+      case 'sms':
+        return 'sms';
+
+      default:
+        return 'warning_amber';
+    }
   }
+  refreshClaim(): void {
 
-  this.claimIdControl.setValue(
-    this.claim.claimId
-  );
+    if (
+      !this.claim ||
+      this.isLoading ||
+      this.isUpdating ||
+      this.isHistoryLoading
+    ) {
+      return;
+    }
 
-  this.searchClaim();
-}
+    this.claimIdControl.setValue(
+      this.claim.claimId
+    );
+
+    this.searchClaim();
+  }
 }
